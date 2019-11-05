@@ -1,8 +1,10 @@
 # detector module
 
 ## PlanarDetector Class
+* `__init__(self, ...)`:  
+call signature:
 ```python
-__init__(self,
+    __init__(self,
          rows=rows_DFLT,
          cols=cols_DFLT,
          pixel_size=pixel_size_DFLT,
@@ -16,7 +18,6 @@ __init__(self,
          distortion=None,
          beam=None):
 ```
-* `__init__(...)`: (above)
 * `name`: (set/get) name of detector
 * `rows`: (set/get) number of rows in detector
 * `cols`: (set/get) number of columns 
