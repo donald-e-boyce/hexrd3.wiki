@@ -1,0 +1,23 @@
+=========================
+User Input: Instrument
+=========================
+
+The instrument section has multiple subsections.
+
+Beam Section
+==============
+
+Example::
+
+  beam:
+    energy: 71.67600000000002
+    vector: {azimuth: 90.0, polar_angle: 90.0}
+
+Oscillation Stage
+===================
+
+The oscillation_stage section::
+
+  oscillation_stage:
+    chi: 0.0006777097142233989
+    t_vec_s: [0.0, 0.0, 0.0]
