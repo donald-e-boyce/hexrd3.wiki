@@ -3,5 +3,17 @@ Command Line Interface
 
 the hexrd command line interface is set up to execute various operations by specifying a subcommand on the command line. It looks like this:
 
-::
-    hexrd [-h] [--debug] [--inst-profile INST_PROFILE] command ...
+Command Line::
+
+    hexrd [-h] command ...
+
+Comands
+---------
+
+* **test**: runs the hexrd test suite
+* **documentation**: launches the hexrd documentation (work in progress) in a web browser
+* **find-orientations**: processes diffraction data to find grain orientations
+* **fit-grains**: extracts G vectors, grain position and strain
+* **pickle23**: modify old material files (pickles) to be compatible with hexrd3;
+  it makes a backup and overwrites the original file
+
