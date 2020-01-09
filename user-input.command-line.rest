@@ -6,6 +6,10 @@ The hexrd command line interface is set up to execute various operations by spec
     hexrd [-h] command ...
 
 Each command takes it's own arguments. 
+To find out the options for each command, use the help command. 
+For example::
+
+    hexrd help find-orientations
 
 Commands
 ---------
