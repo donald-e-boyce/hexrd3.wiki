@@ -1,13 +1,13 @@
 Command Line Interface
 ========================
 
-the hexrd command line interface is set up to execute various operations by specifying a subcommand on the command line. It looks like this:
-
-Command Line::
+The hexrd command line interface is set up to execute various operations by specifying a subcommand on the command line. It looks like this::
 
     hexrd [-h] command ...
 
-Comands
+Each command takes it's own arguments. 
+
+Commands
 ---------
 
 * **test**: runs the hexrd test suite
