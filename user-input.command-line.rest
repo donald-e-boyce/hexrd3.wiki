@@ -1,0 +1,7 @@
+Command Line Interface
+========================
+
+the hexrd command line interface is set up to execute various operations by specifying a subcommand on the command line. It looks like this:
+
+::
+    hexrd [-h] [--debug] [--inst-profile INST_PROFILE] command ...
