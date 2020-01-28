@@ -1,7 +1,7 @@
 # Instrument Module
 
 See submodules:
-* instrument
+* [instrument](https://github.com/donald-e-boyce/hexrd3/wiki/instrument.instrument)
 * [detector](https://github.com/donald-e-boyce/hexrd3/wiki/instrument.detector) 
 * [beam](https://github.com/donald-e-boyce/hexrd3/wiki/instrument.beam)
 * [oscillation_stage](https://github.com/donald-e-boyce/hexrd3/wiki/instrument.oscillation_stage)
