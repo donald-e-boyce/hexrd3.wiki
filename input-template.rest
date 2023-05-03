@@ -1,0 +1,16 @@
+<name> Input
+================
+
+Keywords
+------------
+
+* ``<key>`` - <description>
+
+Example
+----------
+
+Example ::
+
+  <section>:
+   <key>:<value>
+
