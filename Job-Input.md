@@ -22,12 +22,10 @@ Example
 ----------
 
 Example ::
-```
-analysis_name: ruby/scan-0
-working_dir: 
 
-# "all", "half", or -1 means all but one, defaults to -1
-multiprocessing: -1
-  <section>:
-   <key>:<value>
+    analysis_name: ruby/scan-0
+    working_dir: 
+
+    # "all", "half", or -1 means all but one, defaults to -1
+    multiprocessing: -1
 ```
