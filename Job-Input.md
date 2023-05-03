@@ -1,8 +1,7 @@
 Job Input
 ================
 This is the top level input section, giving information about how and where the job will be run.
-The parameters tell the folder where the job is run, the number of processes.
-
+The parameters tell where to look for the input files, where to put the output files, and the number of processes to use.
 
 Keywords
 ------------
