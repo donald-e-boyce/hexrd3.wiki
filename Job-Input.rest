@@ -7,13 +7,27 @@ The parameters tell the folder where the job is run, the number of processes.
 Keywords
 ------------
 
-* ``<key>`` - <description>
+* ``analysis_name`` - name to use for creating various output files;
+   defaults to analysis
+* ``working_dir``: the directory where to look for data files; the job 
+analysis_name: ruby/scan-0  # defaults to analysis
+* ``multiprocessing``: tells how many processes to use, if available; values can 
+    be 
+
+
+# "all", "half", or -1 means all but one, defaults to -1
+multiprocessing: -1
+
 
 Example
 ----------
 
 Example ::
+analysis_name: ruby/scan-0
+working_dir: 
 
+# "all", "half", or -1 means all but one, defaults to -1
+multiprocessing: -1
   <section>:
    <key>:<value>
 
