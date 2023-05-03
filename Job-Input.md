@@ -22,6 +22,7 @@ Example
 ----------
 
 Example ::
+```
 analysis_name: ruby/scan-0
 working_dir: 
 
@@ -29,4 +30,4 @@ working_dir:
 multiprocessing: -1
   <section>:
    <key>:<value>
-
+```
