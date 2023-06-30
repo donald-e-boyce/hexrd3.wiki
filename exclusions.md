@@ -29,9 +29,9 @@ and it is treated as a default value of the new `sfacmin` parameter.
 If only `min_sfac_ratio` is specified, it is used as the value of `sfacmin`.
 If both are specified, the `sfacmin` value takes precedence.
 
+### fit-grains config
 
-   - fit-grains config
-     - sets hkls to use in fit-grains
+sets hkls to use in fit-grains
      - if reset_exclusions is False, then no exclusions are reset,
        just use the current exclusions, usually from the material config
      - if reset_exclusions is True, then reset according to the new parameters
