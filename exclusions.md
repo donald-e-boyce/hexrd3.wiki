@@ -15,17 +15,21 @@ false, then exclusions are not reset; current values of the exclusions are kept.
 If true, the exclusions are reset according to the new cutoff parameters.
 
 
-     - min_sfac_ratio: deprecated (only in material config)
+### Materials Config
+The materials config loads the material. 
+On loading, it creates a list of HKLs. The `dmin` parameter is used to truncate the
+list of HKLs, not only to set exclusions. Of course, exclusions based on `dmin` are
+not necessary since those HKLs are not in the full list.### 
 
-   - materials config
-     - sets basic set of material exclusions
-     - if reset_exclusions is False, then no exclusions are reset,
-       use the exclusions read from the file
-     - if reset_exclusions is True, then reset according to the new parameters
-       in the material config
-     - special values: dmin, which is used in instantiating the material
-       and eliminates any hkls with dmin below threshold; other parameters
-       only set exclusions; note that dmin is not speical in fit-grains config
+If reset_exclusions is false then the exclusions read from the material file are used.
+Otherwise, the parameters set the initial exclusions.
+
+The old parameter `min_sfac_ratio` is deprecated. If specified, a warning is issued,
+and it is treated as a default value of the new `sfacmin` parameter.
+If only `min_sfac_ratio` is specified, it is used as the value of `sfacmin`.
+If both are specified, the `sfacmin` value takes precedence.
+
+
    - fit-grains config
      - sets hkls to use in fit-grains
      - if reset_exclusions is False, then no exclusions are reset,
