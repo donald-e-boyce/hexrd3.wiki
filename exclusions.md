@@ -42,14 +42,18 @@ in the fitgrains config.
 
 One special value, not new to this release, is possible: `tth_max` (note the underscore).
 If `tth_max` is false, it is ignored.
-If `tth_max` is true, the new parameter `tthmax` is set to instrument max.
+If `tth_max` is true (the default value, if not specified explicitly), the new parameter `tthmax` is set to instrument max.
 If it is a numerical value, then that overrides the new parameter `tthmax` value.
 
-### Process:
-     - when material is instantiated, hkl list is generated and exclusions are set
-     - when cli.fitgrains is called, new exclusions are set
-   - recommendation
-     - use new parameters
+### Recommendation
+When running hexrd release 0.9.3 or later, we recommend that you use the new parameters
+and be explicit in each section. 
+* Explicitly set the `reset_exclusions` parameter
+* Use the new parameters in both the material and fitgrains config files
+* Stop using the `min_sfac_ratio` parameter
+* Use the old `tth_max` as needed, but set it explicitly.
+
+### Examples
    - procedures
      - use GUI: use reset_exclusions=False
 
