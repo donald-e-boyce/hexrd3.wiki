@@ -25,11 +25,18 @@ where
 ```math
 f(r, \eta) = 1 + c_1 \rho^{\alpha_1} \cos(2\eta) + c_2 \rho^{\alpha_2}\cos(4\eta) + c_3\rho^{\alpha_3})
 ```
-In the above equation, $\rho = r/r_{max}$ with $r = \sqrt{x^2 + y^2}$; $r_max$ is the maximum value of $r$ 
+In the above equation, $\rho = r/r_{max}$ with $r = \sqrt{x^2 + y^2}$; $r_{max}$ is the maximum value of $r$ 
 for the detector; $\eta$ is the polar angle of $(x, y)$; and $c_1, c_2, c_3, \alpha_1, \alpha_2,$ and $\alpha_3$ are model parameters.
 
 
 ## Barrel Distortion
+Barrel distortion is a type of distortion that arises when a lens magnifies less as you move radially from the center,
+while pincushion distortion is when the lens magnifies more as you move radially from the center.
 
-## Discussion
+There are several models for barrel distortion, but a standard one 
+
+### References
+1. [wikipedia](https://en.wikipedia.org/wiki/Distortion_(optics))
+2. [Brown's distortion model](https://www.foamcoreprint.com/blog/what-are-calibration-targets)
+3. [Drap, Lefevere, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4934233/)## Discussion
 
