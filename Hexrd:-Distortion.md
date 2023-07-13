@@ -54,9 +54,7 @@ In the GE41RT the variable powers $\alpha_i$ are usually taken to be 2.
 As Zack noted, this produces a cubic equation for the inverse, which can be 
 solved much faster than the general case.
 
-The GE also has terms involving the polar angle $\eta$. These allow for the radial scaling to vary with the polar angle.  It is unclear why the particular terms of $\cos(2\eta)$ and  $\cos(4\eta)$ chosen to model the variation,
-but using an even coefficient of $\eta$ ensures that the scaling will be the same for any direction and
-its negative.
+The GE also has terms involving the polar angle $\eta$. These allow for the radial scaling to vary with the polar angle. The particular terms of $\cos(2\eta)$ and  $\cos(4\eta)$ were chosen to model the variation, but are not very general.
 
 In the end, the physics of the detector distortion is not the same as the barrel distortion due to
 variable lens magnification, but it may be reasonable to model the detector distortion as a radial
@@ -66,7 +64,7 @@ scaling depending on polar angle.
 I suggest the following model as a cleaner version. 
 
 For the radial scaling dependency on $r$, use the polynomial model above,
-and for the polar angle dependency, use a truncated Fourier series. 
+and for the polar angle dependency, use a truncated Fourier series with mean value 1.
 The full model would look like:
 ```math
 (\bar{x}, \bar{y}) = f(r)g(\eta) (x, y),
@@ -77,13 +75,16 @@ f(r) = c_0 + c_1 r^2 + c_2 r^4 + ... c_n r^n
 ```
 and
 ```math
-g(\eta) = d_0 + d_{11} \cos(\eta) + d_{12}\sin(\eta) + d_{21} \cos(2\eta) + d_{22}\sin(2\eta) + ...
+g(\eta) = 1 + d_{11} \cos(\eta) + d_{12}\sin(\eta) + d_{21} \cos(2\eta) + d_{22}\sin(2\eta) + ...
 ```
 
 Some comments.
 1. Allowing $c_0 \ne 1$ allows us to assume the center is not necessarily distortion free.
 2. If we want to antipodal symmetry in the scaling (same scaling for x and -x) then we 
 take $d_{1j} = 0$ and any other odd coefficients.  
-3. We can increase the approximation levels of both terms independently.
-4. A simple case would be $f(r) = c_0 + c_1 r^2 $ and $g(\eta) = d_0 + d_{21} \cos(2\eta) d_{22}\sin(2\eta) $.
+3. The constant term in the $\eta$ series is taken to be 1 because otherwise it would be a redundant term;
+changing it could be compensated by changing all the $c_i$ proportionally.
+4. We can increase the approximation levels of both terms independently.
+5. A simple model with 4 parameters would be $f(r) = c_0 + c_1 r^2$ and $g(\eta) = 1 + d_{21}\cos(2\eta) + d_{22}\sin(2\eta) $.
+6. Another example (7 parameters) is $f(r) = c_0 + c_1 r^2 + c_2 r^4 $ and $g(\eta) = 1 + d_11\cos(\eta) + d_12\sin(\eta) + d_{21}\cos(2\eta) + d_{22}\sin(2\eta)$.
 
