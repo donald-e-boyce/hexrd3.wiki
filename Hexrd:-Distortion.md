@@ -33,10 +33,57 @@ for the detector; $\eta$ is the polar angle of $(x, y)$; and $c_1, c_2, c_3, \al
 Barrel distortion is a type of distortion that arises when a lens magnifies less as you move radially from the center,
 while pincushion distortion is when the lens magnifies more as you move radially from the center.
 
-There are several models for barrel distortion, but a standard one 
+There are several models for barrel distortion, but a standard one is $(\bar{x}, \bar{y}) = f(r) (x, y)$, where
+```math
+f(r) = 1 + c_1 r^2 + c_2 r^4 + ... c_n r^n
+```
+Note that this is an even order polynomial in $(x, y)$ since $r^2 = x^2 + y^2$. 
+Usually a small number of terms are used, maybe up to fourth degree.
+
+Also note that some consider the division model $(\bar{x}, \bar{y}) = (x, y)/f(r)$ to be an improvement.
 
 ### References
 1. [wikipedia](https://en.wikipedia.org/wiki/Distortion_(optics))
 2. [Brown's distortion model](https://www.foamcoreprint.com/blog/what-are-calibration-targets)
-3. [Drap, Lefevere, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4934233/)## Discussion
+3. [Drap, Lefevere, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4934233/)
+
+## Discussion
+Now compare the barrel distortion with the GE41RT.
+
+In the GE41RT the variable powers $\alpha_i$ are usually taken to be 2.
+As Zack noted, this produces a cubic equation for the inverse, which can be 
+solved much faster than the general case.
+
+The GE also has terms involving the polar angle $\eta$. These allow for the radial scaling to vary with the polar angle.  It is unclear why the particular terms of $\cos(2\eta)$ and  $\cos(4\eta)$ chosen to model the variation,
+but using an even coefficient of $\eta$ ensures that the scaling will be the same for any direction and
+its negative.
+
+In the end, the physics of the detector distortion is not the same as the barrel distortion due to
+variable lens magnification, but it may be reasonable to model the detector distortion as a radial
+scaling depending on polar angle.
+
+## Suggestion
+I suggest the following model as a cleaner version. 
+
+For the radial scaling dependency on $r$, use the polynomial model above,
+and for the polar angle dependency, use a truncated Fourier series. 
+The full model would look like:
+```math
+(\bar{x}, \bar{y}) = f(r)g(\eta) (x, y),
+```
+where
+```math
+f(r) = c_0 + c_1 r^2 + c_2 r^4 + ... c_n r^n
+```
+and
+```math
+g(\eta) = d_0 + d_{11} \cos(\eta) + d_{12}\sin(\eta) + d_{21} \cos(2\eta) + d_{22}\sin(2\eta) + ...
+```
+
+Some comments.
+1. Allowing $c_0 \ne 1$ allows us to assume the center is not necessarily distortion free.
+2. If we want to antipodal symmetry in the scaling (same scaling for x and -x) then we 
+take $d_{1j} = 0$ and any other odd coefficients.  
+3. We can increase the approximation levels of both terms independently.
+4. A simple case would be $f(r) = c_0 + c_1 r^2 $ and $g(\eta) = d_0 + d_{21} \cos(2\eta) d_{22}\sin(2\eta) $.
 
