@@ -17,7 +17,7 @@ This class models the distortion on the GE detector as a barrel distortion.
 Barrel distortion is a radial rescaling, but the GE41RT modifies this somewhat.
 
 The model for distortion correction is this.
-If $(x, y)$ is an input point, then the rescaling is given by 
+If $(x, y)$ is an input point and $(\bar{x}, \bar{y})$ are the corrected values, then the rescaling is given by 
 ```math
 (\bar{x}, \bar{y}) = f(r, \eta) (x, y),
 ```
@@ -25,6 +25,8 @@ where
 ```math
 f(r, \eta) = 1 + c_1 \rho^{\alpha_1} \cos(2\eta) + c_2 \rho^{\alpha_2}\cos(4\eta) + c_3\rho^{\alpha_3})
 ```
+In the above equation, $\rho = r/r_{max}$ with $r = \sqrt{x^2 + y^2}$; $r_max$ is the maximum value of $r$ 
+for the detector; $\eta$ is the polar angle of $(x, y)$; and $c_1, c_2, c_3, \alpha_1, \alpha_2,$ and $\alpha_3$ are model parameters.
 
 
 ## Barrel Distortion
