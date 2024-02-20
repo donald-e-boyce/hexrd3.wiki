@@ -1,5 +1,27 @@
 As of release 0.9.3.
 
+In hexrd each material has a list of _HKLs_, which are material directions where
+diffraction might be possible. One method of selecting HKLs is by setting _exclusions_,
+i.e. by marking certain HKLs as inactive.  In particular, when running the `fit-grains`
+operation, you want to use as many HKLs as you can to get the best fit, but you also want to
+exlude the ones with the weakest signal or not on the detector, so it makes sense to pick the 
+ones to exclude.
+
+When running the command line, exclusions are used in two input (config) sections: the materials
+config and the fit-grains config. When a material is loaded, it already has a list of hkls and 
+exclusions.  If the material config has a `dmin` parameter, then all hkls with `d < dmin ` are 
+eliminated from the HKL list; they are not excluded, which would keep them in the list but mark
+them as inactive, so those HKLs are never available. In previous versions, there is a `min_sfac_ratio`
+parameter that excludes (marks as inactive) any with structure factor less than the specified value.
+After the material is loaded, another option was available when running `fit-grains`.  That was
+the `tth_max` parameter, which excludes HKLs which are off the detector.
+
+In this update, we have added new parameters for setting exclusions, and we also allow for the 
+possibility of using the saved list of HKLs and exclusions without change.  This is because HKLs
+can selected manually in the GUI and saved, and there needs to be a way to use the saved list and
+set of exclusions.
+
+
 ### New Parameters
 The new parameters set exclusions based on the minimum and maximum values
 of d (lattice spacing), two theta, structure factor and powder intensity.
@@ -10,10 +32,10 @@ The new parameters are:
 * `pintmin`, `pintmax`: limits on powder intensity; values are ratio to maximum value
 
 The parameter `reset_exclusions` determines whether the exclusions are reset. It
-can appear in either the material config or the fitgrains config. If 
-false, then exclusions are not reset; current values of the exclusions are kept.
+can appear in either or both the material config or the fitgrains config. If 
+false, then exclusions are not changed; current values of the exclusions are kept.
 If true, the exclusions are reset according to the new cutoff parameters.
-The default value of reset_exclusions is true.
+The default value of `reset_exclusions` is true.
 
 
 ### materials Config
