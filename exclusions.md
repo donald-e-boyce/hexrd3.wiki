@@ -22,9 +22,11 @@ On loading, it creates a list of HKLs. The `dmin` parameter is used to truncate 
 list of HKLs, not only to set exclusions. Of course, exclusions based on `dmin` are
 not necessary since those HKLs are not in the full list.
 
-If reset_exclusions is false then the exclusions read from the material file are used.
+If `reset_exclusions` is false then the hkl list and the exclusions read from the material file are used;
+note that the `dmin` parameter is ignored in this case.
 This is useful in particular for a material saved from the GUI.
-Otherwise, the parameters set the initial exclusions.
+If `reset_exclusions` is true, the hkl list is truncated according to `dmin`, and the 
+other exclusion parameters set the initial exclusions.
 
 The old parameter `min_sfac_ratio` is deprecated. If specified, a warning is issued,
 and it is treated as a default value of the new `sfacmin` parameter.
