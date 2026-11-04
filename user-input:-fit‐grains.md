@@ -22,4 +22,4 @@ fit_grains:
 ```
 ## Keywords
 ### estimate
-Name of a file with an estimate to the solution, presumably a previous run.
+Name of a file with an estimate to the solution, presumably a `grains.out` file from a previous run. Only columns 3 through 14 are used, so you could write your own, padding the first three columns with zeros.
